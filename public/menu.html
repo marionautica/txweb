@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Texixal - Menú - Texixal</title>
+
+    
+    <link rel="stylesheet" href="/static/css/styles.css"> 
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#FF4500', 
+                        'brand-green': '#28A745', 
+                        'brand-amber': '#d97706', 
+                    },
+                    fontFamily: { 
+                        playfair: ['"Playfair Display"', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        dancing: ['"Dancing Script"', 'cursive'], 
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="manifest" href="/manifest.json">
+    
+    <meta name="theme-color" content="#d97706">
+
+    
+    <link rel="apple-touch-icon" href="/static/images/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/static/images/icons/icon-512x512.png"> 
+
+
+    
+    
+    
+    <meta name="description" content="Explora el delicioso menú de Texixal, con auténticos platillos mexicanos, pizzas, hamburguesas y cocina salvadoreña.">
+    <meta name="keywords" content="menú Texixal, platillos mexicanos, pizza artesanal, hamburguesas gourmet, pupusas, yuca frita, tacos, enchiladas">
+
+</head>
+<body class="font-inter text-gray-900 bg-white">
+    
+    <div id="loading-screen" class="fixed inset-0 bg-amber-600 flex items-center justify-center z-50">
+        <div class="text-center text-white">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-white mx-auto mb-4"></div>
+            <h2 class="text-2xl font-playfair font-bold">Texixal</h2>
+            <p class="text-sm opacity-90">Loading delicious experiences...</p>
+        </div>
+    </div>
+
+    
+    <nav class="fixed top-0 left-0 right-0 bg-white shadow-lg z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <div class="flex items-center">
+                    <i class="fas fa-utensils text-2xl text-amber-600 mr-3"></i>
+                    <h1 class="text-xl font-playfair font-bold text-gray-900">Texixal</h1>
+                </div>
+
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Home</a> 
+                    <a href="/menu.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Menu</a>
+                    <a href="/about.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">About</a>
+                    <a href="/locations.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Locations</a>
+                    <a href="/contact.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Contact</a>
+                </div>
+
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-amber-600 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-200 hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="/" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Home</a>
+                <a href="/menu.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Menu</a>
+                <a href="/about.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">About</a>
+                <a href="/locations.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Locations</a>
+                <a href="/contact.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="container mx-auto"> 
+        
+    <!-- Sección del Menú Completo -->
+    <section id="full-menu-page" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Nuestro Delicioso Menú</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Descubre nuestros platillos cuidadosamente elaborados de cuatro increíbles cocinas.
+                </p>
+            </div>
+
+            <!-- Categorías del Menú -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="menu-category active px-6 py-3 rounded-full bg-amber-600 text-white font-medium transition-all hover:bg-amber-700" data-category="all">
+                    Todos los Platos
+                </button>
+                
+                
+                    <button class="menu-category px-6 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all hover:bg-amber-600 hover:text-white" data-category="platillos-mexicanos">
+                        Platillos Mexicanos
+                    </button>
+                
+                    <button class="menu-category px-6 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all hover:bg-amber-600 hover:text-white" data-category="hamburguesas-gourmet">
+                        Hamburguesas Gourmet
+                    </button>
+                
+                    <button class="menu-category px-6 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all hover:bg-amber-600 hover:text-white" data-category="platillos-tipicos-salvadorenos">
+                        Platillos Típicos Salvadoreños
+                    </button>
+                
+                    <button class="menu-category px-6 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all hover:bg-amber-600 hover:text-white" data-category="pizzas-artesanales">
+                        Pizzas Artesanales
+                    </button>
+                
+            </div>
+
+            <!-- Cuadrícula de Platos del Menú -->
+            <div id="menu-items" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                
+                    <h3 class="col-span-full text-2xl font-playfair font-bold text-gray-900 mb-4 mt-8" data-category-target="platillos-mexicanos">
+                        Platillos Mexicanos
+                    </h3>
+                    
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="platillos-mexicanos">
+                            
+                                <img src="&#x2F;static&#x2F;images&#x2F;tacos_al_pastor.jpg" alt="Tacos al Pastor" class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Tacos al Pastor</h4>
+                                <p class="text-gray-600 mb-4">Deliciosos tacos de cerdo marinado con piña, cebolla y cilantro.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $6.5</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="platillos-mexicanos">
+                            
+                                <img src="&#x2F;static&#x2F;images&#x2F;enchiladas_suizas.jpg" alt="Enchiladas Suizas" class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Enchiladas Suizas</h4>
+                                <p class="text-gray-600 mb-4">Tortillas rellenas de pollo, bañadas en salsa verde cremosa y queso gratinado.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $8.75</p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="platillos-mexicanos">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Guacamole con Totopos</h4>
+                                <p class="text-gray-600 mb-4">Aguacate fresco machacado con tomate, cebolla, cilantro y chile, acompañado de totopos crujientes.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $5</p>
+                                
+                            </div>
+                        </div>
+                    
+                
+                    <h3 class="col-span-full text-2xl font-playfair font-bold text-gray-900 mb-4 mt-8" data-category-target="hamburguesas-gourmet">
+                        Hamburguesas Gourmet
+                    </h3>
+                    
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="hamburguesas-gourmet">
+                            
+                                <img src="&#x2F;static&#x2F;images&#x2F;burger_clasica.jpg" alt="Clásica Americana" class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Clásica Americana</h4>
+                                <p class="text-gray-600 mb-4">Carne de res, queso cheddar, lechuga, tomate, cebolla, pepinillos y salsa especial.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $9.5</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten, Lácteos
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="hamburguesas-gourmet">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Crispy Chicken Burger</h4>
+                                <p class="text-gray-600 mb-4">Pechuga de pollo crujiente, mayonesa de ajo y lechuga fresca.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $8.75</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten, Huevo
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="hamburguesas-gourmet">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Veggie Burger</h4>
+                                <p class="text-gray-600 mb-4">Hamburguesa vegetariana de garbanzos y espinacas, con aguacate y salsa de yogur.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $8</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                
+                    <h3 class="col-span-full text-2xl font-playfair font-bold text-gray-900 mb-4 mt-8" data-category-target="platillos-tipicos-salvadorenos">
+                        Platillos Típicos Salvadoreños
+                    </h3>
+                    
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="platillos-tipicos-salvadorenos">
+                            
+                                <img src="&#x2F;static&#x2F;images&#x2F;pupusas.jpg" alt="Pupusas Revueltas" class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Pupusas Revueltas</h4>
+                                <p class="text-gray-600 mb-4">Pupusas de maíz rellenas de chicharrón, frijol y queso, acompañadas de curtido y salsa.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $1.5</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Lácteos
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="platillos-tipicos-salvadorenos">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Yuca Frita con Chicharrón</h4>
+                                <p class="text-gray-600 mb-4">Trozos de yuca frita o salcochada con crujiente chicharrón y curtido.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $7</p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="platillos-tipicos-salvadorenos">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Tamales de Pollo</h4>
+                                <p class="text-gray-600 mb-4">Tamales de maíz rellenos de pollo, envueltos en hoja de plátano.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $2.5</p>
+                                
+                            </div>
+                        </div>
+                    
+                
+                    <h3 class="col-span-full text-2xl font-playfair font-bold text-gray-900 mb-4 mt-8" data-category-target="pizzas-artesanales">
+                        Pizzas Artesanales
+                    </h3>
+                    
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="pizzas-artesanales">
+                            
+                                <img src="&#x2F;static&#x2F;images&#x2F;pizza_margherita.jpg" alt="Pizza Margherita" class="w-full h-48 object-cover">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Pizza Margherita</h4>
+                                <p class="text-gray-600 mb-4">Clásica pizza con salsa de tomate, mozzarella fresca y albahaca.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $12</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten, Lácteos
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="pizzas-artesanales">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Pizza Pepperoni</h4>
+                                <p class="text-gray-600 mb-4">La favorita de todos: pepperoni, salsa de tomate y abundante mozzarella.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $13.5</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten, Lácteos
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="pizzas-artesanales">
+                            
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">Pizza Vegetariana</h4>
+                                <p class="text-gray-600 mb-4">Variedad de vegetales frescos, champiñones, pimientos y cebolla.</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: $12.5</p>
+                                
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: Gluten, Lácteos
+                                    </p>
+                                
+                            </div>
+                        </div>
+                    
+                
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-utensils text-2xl text-amber-600 mr-3"></i>
+                        <h3 class="text-xl font-playfair font-bold">Texixal</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        Auténtica Cocina 
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/" class="hover:text-amber-600 transition-colors">Home</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Menu</a></li>
+                        <li><a href="/about.html" class="hover:text-amber-600 transition-colors">About</a></li>
+                        <li><a href="/locations.html" class="hover:text-amber-600 transition-colors">Locations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Cuisines</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Mexican</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Pizza</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Burgers</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Salvadoran</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> +503 2233-4455</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@texixal.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> Calle Principal Apanecas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Texixal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <button id="pwa-install" class="fixed bottom-4 right-4 bg-amber-600 text-white p-3 rounded-full shadow-lg hover:bg-amber-700 transition-colors hidden">
+        <i class="fas fa-download"></i>
+    </button>
+
+    
+    
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/menu.js"></script>
+    <script src="/static/js/contact.js"></script>
+
+    
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryButtons = document.querySelectorAll('.menu-category');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const categoryTitles = document.querySelectorAll('[data-category-target]');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remover 'active' de todos los botones y añadirlo al clickeado
+                    categoryButtons.forEach(btn => btn.classList.remove('active', 'bg-amber-600', 'text-white'));
+                    categoryButtons.forEach(btn => btn.classList.add('bg-gray-100', 'text-gray-700'));
+                    button.classList.add('active', 'bg-amber-600', 'text-white');
+                    button.classList.remove('bg-gray-100', 'text-gray-700');
+
+                    const selectedCategory = button.dataset.category;
+
+                    menuItems.forEach(item => {
+                        const itemCategory = item.dataset.category;
+                        if (selectedCategory === 'all' || itemCategory === selectedCategory) {
+                            item.style.display = 'block'; // Mostrar el item
+                        } else {
+                            item.style.display = 'none'; // Ocultar el item
+                        }
+                    });
+
+                    categoryTitles.forEach(title => {
+                        const titleCategory = title.dataset.categoryTarget;
+                        if (selectedCategory === 'all' || titleCategory === selectedCategory) {
+                            title.style.display = 'block'; // Mostrar el título de la categoría
+                        } else {
+                            title.style.display = 'none'; // Ocultar el título de la categoría
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+# content/menu/mexicana.yaml
+category_name: "Platillos Mexicanos"
+items:
+  - name: "Tacos al Pastor"
+    description: "Deliciosos tacos de cerdo marinado con piña, cebolla y cilantro."
+    price: 6.50
+    image: "/static/images/tacos_al_pastor.jpg"
+    allergens:
+      - "Gluten"
+  - name: "Enchiladas Suizas"
+    description: "Tortillas rellenas de pollo, bañadas en salsa verde cremosa y queso gratinado."
+    price: 8.75
+    image: "/static/images/enchiladas_suizas.jpg"
+  - name: "Guacamole con Totopos"
+    description: "Aguacate fresco machacado con tomate, cebolla, cilantro y chile, acompañado de totopos crujientes."
+    price: 5.00

@@ -1,0 +1,18 @@
+# content/offers.yaml
+- title: "Martes de 2x1 en Tacos"
+  description: "¡Disfruta de nuestra promoción de Tacos al Pastor 2x1 todos los martes en Texixal!"
+  expiration_date: "2025-12-31"
+  image: "/static/images/offer_tacos.jpg" # (Necesitarías crear esta imagen)
+- title: "Bebida Gratis con tu Hamburguesa"
+  description: "Compra cualquier hamburguesa gourmet en Texixal y llévate una bebida refrescante gratis."
+  expiration_date: "2025-11-30"
+  image: "/static/images/offer_burger_drink.jpg" # (Imagen sugerida para esta oferta)
+- title: "Descuento en Platillos Típicos"
+  description: "15% de descuento en pupusas y yuca frita durante las tardes de fin de semana en Texixal."
+  expiration_date: "2025-10-15"
+  image: "/static/images/offer_pupusas.jpg" # (Imagen sugerida para esta oferta)
+- title: "Pizza Familiar los Jueves"
+  description: "¡Disfruta de nuestra pizza familiar grande con 2 bebidas por un precio especial todos los jueves en Texixal!"
+  expiration_date: "2025-12-31"
+  image: "/static/images/offer_pizza_family.jpg" # (Imagen sugerida para esta oferta)
+

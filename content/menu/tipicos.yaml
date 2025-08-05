@@ -1,0 +1,15 @@
+# content/menu/tipicos.yaml
+category_name: "Platillos Típicos Salvadoreños"
+items:
+  - name: "Pupusas Revueltas"
+    description: "Pupusas de maíz rellenas de chicharrón, frijol y queso, acompañadas de curtido y salsa."
+    price: 1.50
+    image: "/static/images/pupusas.jpg"
+    allergens:
+      - "Lácteos"
+  - name: "Yuca Frita con Chicharrón"
+    description: "Trozos de yuca frita o salcochada con crujiente chicharrón y curtido."
+    price: 7.00
+  - name: "Tamales de Pollo"
+    description: "Tamales de maíz rellenos de pollo, envueltos en hoja de plátano."
+    price: 2.50

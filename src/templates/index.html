@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{# Título específico para esta página #}
+{% block title %}Inicio - {{ site_config.site_name }}{% endblock title %}
+
+{# Este bloque 'head' en index.html se insertará en el 'head' de base.html #}
+{% block head %}
+    {# Metadatos específicos de esta página que no están en base.html #}
+    <meta name="description" content="Texixal ofrece auténtica cocina Mexicana, Pizza, Hamburguesas y Salvadoreña con ingredientes frescos y recetas tradicionales.">
+    <meta name="keywords" content="restaurante, comida mexicana, pizza, hamburguesas, cocina salvadoreña, Texixal">
+    {# NOTA: manifest.json, theme-color, Tailwind, Font Awesome, Google Fonts, y custom styles.css #}
+    {# YA DEBEN ESTAR EN base.html. NO LOS DUPLIQUES AQUÍ. #}
+
+    {# Favicon y apple-touch-icon si son específicos de esta página o no están en base.html #}
+    <link rel="apple-touch-icon" href="/static/images/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icons/icon-192x192.png">
+{% endblock head %}
+
+{# Todo el contenido visible de la página va DENTRO de este bloque 'content' #}
+{% block content %}
+    {# NOTA IMPORTANTE: La pantalla de carga (Loading Screen) y la Navegación (Navigation) #}
+    {# HAN SIDO ELIMINADAS DE ESTE ARCHIVO. DEBEN ESTAR SOLO EN base.html. #}
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-4xl md:text-6xl font-playfair font-bold text-gray-900 mb-6">
+                        Bienvenido a<br>
+                        <span class="text-amber-600">{{ site_config.site_name }}</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        {{ site_config.tagline }}
+                    </p>
+                    <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                        Más de una década sirviendo auténticos sabores mexicanos, pizzas artesanales,
+                        hamburguesas gourmet y platillos típicos salvadoreños
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#menu" class="btn-primary px-8 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors inline-flex items-center">
+                            <i class="fas fa-utensils mr-2"></i>
+                            Ver Nuestro Menú
+                        </a>
+                        <a href="#contact" class="btn-secondary px-8 py-3 border-2 border-amber-600 text-amber-600 rounded-lg hover:bg-amber-600 hover:text-white transition-colors inline-flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            Hacer Reserva
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-utensils text-8xl text-white"></i>
+                    </div>
+                    <div class="absolute -top-4 -right-4 bg-white rounded-full p-4 shadow-lg">
+                        <i class="fas fa-star text-2xl text-amber-500"></i>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-full p-4 shadow-lg">
+                        <i class="fas fa-heart text-2xl text-red-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Nuestro Delicioso Menú</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Descubre nuestros platillos cuidadosamente elaborados de cuatro increíbles cocinas
+                </p>
+            </div>
+
+            <!-- Menu Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="menu-category active px-6 py-3 rounded-full bg-amber-600 text-white font-medium transition-all hover:bg-amber-700" data-category="all">
+                    Todos los Platos
+                </button>
+                {# Generar botones de categoría dinámicamente #}
+                {% for category in menu_categories | slice(end=2) %} {# Mostrar solo las primeras 2 categorías #}
+                    <button class="menu-category px-6 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all hover:bg-amber-600 hover:text-white" data-category="{{ category.category_name | slugify }}">
+                        {{ category.category_name }}
+                    </button>
+                {% endfor %}
+            </div>
+
+            <!-- Menu Items Grid -->
+            <div id="menu-items" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {# Esto es como un bucle: "Para cada categoría en nuestras categorías del menú..." #}
+                {% for category in menu_categories | slice(end=2) %} {# Mostrar solo las primeras 2 categorías #}
+                    <h3 class="col-span-full text-2xl font-playfair font-bold text-gray-900 mb-4 mt-8" data-category-target="{{ category.category_name | slugify }}">
+                        {{ category.category_name }}
+                    </h3>
+                    {# Y dentro de cada categoría, "Para cada platillo en esta categoría..." #}
+                    {% for item in category.items | slice(end=2) %} {# Mostrar 2 items por categoría #}
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="{{ category.category_name | slugify }}">
+                            {% if item.image %}
+                                <img src="{{ item.image }}" alt="{{ item.name }}" class="w-full h-48 object-cover">
+                            {% endif %}
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">{{ item.name }}</h4>
+                                <p class="text-gray-600 mb-4">{{ item.description }}</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: ${{ item.price }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-6">Nuestra Historia</h2>
+                    {# Si la página "about" existe, muestra su contenido HTML #}
+                    {% if about_page %}
+                        {{ about_page.content_html | safe }} {# 'safe' es importante para que el HTML se muestre bien #}
+                        <p><a href="/about.html" class="text-amber-600 hover:underline">Leer más sobre nosotros...</a></p>
+                    {% else %}
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            Contenido sobre nuestra historia aún no disponible. ¡Pronto te contaremos más!
+                        </p>
+                    {% endif %}
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">15+</div>
+                            <div class="text-gray-600">Años de Experiencia</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">50+</div>
+                            <div class="text-gray-600">Platillos en el Menú</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">1000+</div>
+                            <div class="text-gray-600">Clientes Satisfechos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">4.8★</div>
+                            <div class="text-gray-600">Calificación Promedio</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-chef-hat text-8xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Nuestras Ubicaciones</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Visítanos en cualquiera de nuestras convenientes ubicaciones
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {# NOTA: Si tienes múltiples ubicaciones en tu site_config, puedes hacer un bucle aquí #}
+                {# Por ahora, esto es HTML hardcodeado. Puedes dejarlo así o hacerlo dinámico #}
+                <!-- Location 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-amber-400 to-orange-500 h-48 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Ubicación Centro</h3>
+                        <p class="text-gray-600 mb-4">123 Main Street<br>Downtown, CA 90210</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone mr-2 text-amber-600"></i>
+                                <span>(555) 123-4567</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2 text-amber-600"></i>
+                                <span>Lun-Dom: 11AM-10PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Las otras ubicaciones (Location 2, Location 3) son duplicados. #}
+                {# Si solo tienes una ubicación principal, puedes eliminar Location 2 y 3. #}
+                {# Si tienes varias, considera añadir una lista de ubicaciones a site_config o un nuevo YAML #}
+                </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Contáctanos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Ponte en contacto con nosotros para reservas, catering o cualquier pregunta
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-6">Envíanos un Mensaje</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
+                            <input type="text" id="name" name="name" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Número de Teléfono</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" required 
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-amber-600 text-white py-3 px-6 rounded-lg hover:bg-amber-700 transition-colors font-medium">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-6">Ponte en Contacto</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-amber-600 text-xl mr-4"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Ubicación Principal</p>
+                                    <p class="text-gray-600">{{ site_config.address }}</p> {# Usar dirección de config #}
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-amber-600 text-xl mr-4"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Teléfono</p>
+                                    <p class="text-gray-600">{{ site_config.phone_number }}</p> {# Usar teléfono de config #}
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-amber-600 text-xl mr-4"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Correo Electrónico</p>
+                                    <p class="text-gray-600">{{ site_config.contact_email }}</p> {# Usar email de config #}
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2 text-amber-600"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Horario</p>
+                                    {# Horarios pueden ser un bucle o una cadena #}
+                                    {% for hour in site_config.opening_hours %}
+                                        <p class="text-gray-600">{{ hour }}</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-6">Síguenos</h3>
+                        <div class="flex space-x-4">
+                            {% for key, value in site_config.social_media %}
+                                <a href="{{ value }}" class="w-12 h-12 bg-amber-600 rounded-lg flex items-center justify-center text-white hover:bg-amber-700 transition-colors" target="_blank" rel="noopener noreferrer">
+                                    {# Aquí podrías poner un icono dinámico si el "key" coincide con un icono de Font Awesome #}
+                                    {% if key == "facebook" %}<i class="fab fa-facebook-f"></i>
+                                    {% elif key == "instagram" %}<i class="fab fa-instagram"></i>
+                                    {% elif key == "twitter" %}<i class="fab fa-twitter"></i>
+                                    {% elif key == "yelp" %}<i class="fab fa-yelp"></i> {# Si tienes Yelp en tu social_media #}
+                                    {% else %}{{ key | title }}
+                                    {% endif %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# NOTA: El Footer YA ESTÁ EN base.html. NO DEBE DUPLICARSE AQUÍ. #}
+    {# Si quieres el footer de Texixal, muévelo a base.html y quita el que ya tiene. #}
+    <!-- PWA Install Button (Este botón es manejado por JavaScript, puedes dejarlo aquí) -->
+    <button id="pwa-install" class="fixed bottom-4 right-4 bg-amber-600 text-white p-3 rounded-full shadow-lg hover:bg-amber-700 transition-colors hidden">
+        <i class="fas fa-download"></i>
+    </button>
+
+    {# NOTA: Los Scripts YA ESTÁN EN base.html. NO DEBEN DUPLICARSE AQUÍ. #}
+
+{% endblock content %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{# Título específico para esta página #}
+{% block title %}Contacto - {{ site_config.site_name }}{% endblock title %}
+
+{# Este bloque 'head' en contact.html se insertará en el 'head' de base.html #}
+{% block head %}
+    {# Metadatos específicos de esta página #}
+    <meta name="description" content="Ponte en contacto con Texixal para reservas, eventos o cualquier consulta. Estamos aquí para servirte.">
+    <meta name="keywords" content="contacto Texixal, reservar mesa, catering, teléfono Texixal, email Texixal">
+{% endblock head %}
+
+{# Todo el contenido visible de la página va DENTRO de este bloque 'content' #}
+{% block content %}
+    <!-- Sección de Contacto -->
+    <section id="contact-page" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Contáctanos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Ponte en contacto con nosotros para reservas, catering o cualquier pregunta.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Formulario de Contacto -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-6">Envíanos un Mensaje</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nombre Completo</label>
+                            <input type="text" id="name" name="name" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Número de Teléfono</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" required 
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-amber-600 text-white py-3 px-6 rounded-lg hover:bg-amber-700 transition-colors font-medium">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-6">Ponte en Contacto</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-amber-600 text-xl mr-4"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Ubicación Principal</p>
+                                    <p class="text-gray-600">{{ site_config.address }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone mr-2 text-amber-600"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Teléfono</p>
+                                    <p class="text-gray-600">{{ site_config.phone_number }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-amber-600 text-xl mr-4"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Correo Electrónico</p>
+                                    <p class="text-gray-600">{{ site_config.contact_email }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2 text-amber-600"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Horario</p>
+                                    {% for hour in site_config.opening_hours %}
+                                        <p class="text-gray-600">{{ hour }}</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Redes Sociales -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-6">Síguenos</h3>
+                        <div class="flex space-x-4">
+                            {% for key, value in site_config.social_media %}
+                                <a href="{{ value }}" class="w-12 h-12 bg-amber-600 rounded-lg flex items-center justify-center text-white hover:bg-amber-700 transition-colors" target="_blank" rel="noopener noreferrer">
+                                    {# Aquí podrías poner un icono dinámico si el "key" coincide con un icono de Font Awesome #}
+                                    {% if key == "facebook" %}<i class="fab fa-facebook-f"></i>
+                                    {% elif key == "instagram" %}<i class="fab fa-instagram"></i>
+                                    {% elif key == "twitter" %}<i class="fab fa-twitter"></i>
+                                    {% elif key == "yelp" %}<i class="fab fa-yelp"></i> {# Si tienes Yelp en tu social_media #}
+                                    {% else %}{{ key | title }}
+                                    {% endif %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+

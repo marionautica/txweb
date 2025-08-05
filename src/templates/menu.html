@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{# Título específico para esta página #}
+{% block title %}Menú - {{ site_config.site_name }}{% endblock title %}
+
+{# Este bloque 'head' en menu.html se insertará en el 'head' de base.html #}
+{% block head %}
+    {# Metadatos específicos de esta página #}
+    <meta name="description" content="Explora el delicioso menú de Texixal, con auténticos platillos mexicanos, pizzas, hamburguesas y cocina salvadoreña.">
+    <meta name="keywords" content="menú Texixal, platillos mexicanos, pizza artesanal, hamburguesas gourmet, pupusas, yuca frita, tacos, enchiladas">
+{% endblock head %}
+
+{# Todo el contenido visible de la página va DENTRO de este bloque 'content' #}
+{% block content %}
+    <!-- Sección del Menú Completo -->
+    <section id="full-menu-page" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Nuestro Delicioso Menú</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Descubre nuestros platillos cuidadosamente elaborados de cuatro increíbles cocinas.
+                </p>
+            </div>
+
+            <!-- Categorías del Menú -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="menu-category active px-6 py-3 rounded-full bg-amber-600 text-white font-medium transition-all hover:bg-amber-700" data-category="all">
+                    Todos los Platos
+                </button>
+                {# Generar botones de categoría dinámicamente #}
+                {% for category in menu_categories %}
+                    <button class="menu-category px-6 py-3 rounded-full bg-gray-100 text-gray-700 font-medium transition-all hover:bg-amber-600 hover:text-white" data-category="{{ category.category_name | slugify }}">
+                        {{ category.category_name }}
+                    </button>
+                {% endfor %}
+            </div>
+
+            <!-- Cuadrícula de Platos del Menú -->
+            <div id="menu-items" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {# Bucle para cada categoría de menú #}
+                {% for category in menu_categories %}
+                    <h3 class="col-span-full text-2xl font-playfair font-bold text-gray-900 mb-4 mt-8" data-category-target="{{ category.category_name | slugify }}">
+                        {{ category.category_name }}
+                    </h3>
+                    {# Bucle para cada plato dentro de la categoría #}
+                    {% for item in category.items %}
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow menu-item" data-category="{{ category.category_name | slugify }}">
+                            {% if item.image %}
+                                <img src="{{ item.image }}" alt="{{ item.name }}" class="w-full h-48 object-cover">
+                            {% endif %}
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold text-gray-900 mb-2">{{ item.name }}</h4>
+                                <p class="text-gray-600 mb-4">{{ item.description }}</p>
+                                <p class="text-lg font-bold text-amber-600">Precio: ${{ item.price }}</p>
+                                {% if item.allergens %}
+                                    <p class="text-sm text-gray-500 mt-2">
+                                        Alérgenos: {% for allergen in item.allergens %}{{ allergen }}{% if loop.last == false %}, {% endif %}{% endfor %}
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+
+{# Bloque para scripts adicionales específicos de esta página (ej. para la funcionalidad de filtrado del menú) #}
+{% block scripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryButtons = document.querySelectorAll('.menu-category');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const categoryTitles = document.querySelectorAll('[data-category-target]');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remover 'active' de todos los botones y añadirlo al clickeado
+                    categoryButtons.forEach(btn => btn.classList.remove('active', 'bg-amber-600', 'text-white'));
+                    categoryButtons.forEach(btn => btn.classList.add('bg-gray-100', 'text-gray-700'));
+                    button.classList.add('active', 'bg-amber-600', 'text-white');
+                    button.classList.remove('bg-gray-100', 'text-gray-700');
+
+                    const selectedCategory = button.dataset.category;
+
+                    menuItems.forEach(item => {
+                        const itemCategory = item.dataset.category;
+                        if (selectedCategory === 'all' || itemCategory === selectedCategory) {
+                            item.style.display = 'block'; // Mostrar el item
+                        } else {
+                            item.style.display = 'none'; // Ocultar el item
+                        }
+                    });
+
+                    categoryTitles.forEach(title => {
+                        const titleCategory = title.dataset.categoryTarget;
+                        if (selectedCategory === 'all' || titleCategory === selectedCategory) {
+                            title.style.display = 'block'; // Mostrar el título de la categoría
+                        } else {
+                            title.style.display = 'none'; // Ocultar el título de la categoría
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+{% endblock scripts %}
+

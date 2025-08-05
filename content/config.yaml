@@ -1,0 +1,14 @@
+# content/config.yaml
+site_name: "Texixal"
+tagline: "Auténtica Cocina"
+contact_email: info@texixal.com
+phone_number: "+503 2233-4455"
+address: "Calle Principal Apanecas"
+opening_hours:
+  - "Lunes a Viernes: 11:00 AM - 9:00 PM"
+  - "Sábados y Domingos: 10:00 AM - 10:00 PM"
+social_media:
+  facebook: "https://facebook.com/texixal"
+  instagram: "https://instagram.com/texixal"
+  twitter: "https://twitter.com/texixal_food"
+

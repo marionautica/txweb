@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# Título dinámico de la página #}
+    <title>{{ site_config.site_name }} - {% block title %}{% endblock title %}</title>
+
+    {# Enlace a tu CSS personalizado de Texixal #}
+    <link rel="stylesheet" href="/static/css/styles.css"> 
+
+    {# Carga de Tailwind CSS CDN #}
+    <script src="https://cdn.tailwindcss.com"></script>
+    {# Configuración personalizada de Tailwind (colores y fuentes de Texixal) #}
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#FF4500', 
+                        'brand-green': '#28A745', 
+                        'brand-amber': '#d97706', 
+                    },
+                    fontFamily: { 
+                        playfair: ['"Playfair Display"', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        dancing: ['"Dancing Script"', 'cursive'], {# Añadido Dancing Script si se usa #}
+                    }
+                }
+            }
+        }
+    </script>
+
+    {# Enlace a Font Awesome para los iconos #}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    {# Enlace a Google Fonts para las fuentes personalizadas #}
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    {# Enlace al manifiesto de la PWA #}
+    <link rel="manifest" href="/manifest.json">
+    {# Meta tag para el color del tema de la PWA #}
+    <meta name="theme-color" content="#d97706">
+
+    {# Favicons #}
+    <link rel="apple-touch-icon" href="/static/images/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/static/images/icons/icon-512x512.png"> {# Asumiendo que tienes un icono 512x512 #}
+
+
+    {# Bloque para CSS o meta tags adicionales específicos de cada página #}
+    {% block head %}{% endblock head %}
+</head>
+<body class="font-inter text-gray-900 bg-white">
+    {# Loading Screen (Parte de la funcionalidad PWA, global para el sitio) #}
+    <div id="loading-screen" class="fixed inset-0 bg-amber-600 flex items-center justify-center z-50">
+        <div class="text-center text-white">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-white mx-auto mb-4"></div>
+            <h2 class="text-2xl font-playfair font-bold">{{ site_config.site_name }}</h2>
+            <p class="text-sm opacity-90">Loading delicious experiences...</p>
+        </div>
+    </div>
+
+    {# Navigation (Movida desde index.html para ser global) #}
+    <nav class="fixed top-0 left-0 right-0 bg-white shadow-lg z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                {# Logo #}
+                <div class="flex items-center">
+                    <i class="fas fa-utensils text-2xl text-amber-600 mr-3"></i>
+                    <h1 class="text-xl font-playfair font-bold text-gray-900">{{ site_config.site_name }}</h1>
+                </div>
+
+                {# Desktop Navigation #}
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Home</a> {# Enlace a la raíz para Home #}
+                    <a href="/menu.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Menu</a>
+                    <a href="/about.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">About</a>
+                    <a href="/locations.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Locations</a>
+                    <a href="/contact.html" class="nav-link text-gray-700 hover:text-amber-600 transition-colors">Contact</a>
+                </div>
+
+                {# Mobile menu button #}
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-amber-600 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {# Mobile Navigation #}
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-200 hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="/" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Home</a>
+                <a href="/menu.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Menu</a>
+                <a href="/about.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">About</a>
+                <a href="/locations.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Locations</a>
+                <a href="/contact.html" class="mobile-nav-link block px-3 py-2 text-gray-700 hover:text-amber-600 hover:bg-amber-50 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    {# Contenido principal de la página. Aquí es donde se insertará el contenido de index.html, about.html, etc. #}
+    <main class="container mx-auto"> {# Añadido mx-auto para centrar y container si lo usas en Texixal #}
+        {% block content %}{% endblock content %}
+    </main>
+
+    {# Footer (Movido desde index.html para ser global) #}
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-utensils text-2xl text-amber-600 mr-3"></i>
+                        <h3 class="text-xl font-playfair font-bold">{{ site_config.site_name }}</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        {{ site_config.tagline }} {# Usar el tagline del config #}
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/" class="hover:text-amber-600 transition-colors">Home</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Menu</a></li>
+                        <li><a href="/about.html" class="hover:text-amber-600 transition-colors">About</a></li>
+                        <li><a href="/locations.html" class="hover:text-amber-600 transition-colors">Locations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Cuisines</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Mexican</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Pizza</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Burgers</a></li>
+                        <li><a href="/menu.html" class="hover:text-amber-600 transition-colors">Salvadoran</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i> {{ site_config.phone_number }}</p>
+                        <p><i class="fas fa-envelope mr-2"></i> {{ site_config.contact_email }}</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> {{ site_config.address }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; {{ now() | date(format="%Y") }} {{ site_config.site_name }}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    {# PWA Install Button (Puede ir aquí si es global o en el content de index.html si es solo para la portada) #}
+    <button id="pwa-install" class="fixed bottom-4 right-4 bg-amber-600 text-white p-3 rounded-full shadow-lg hover:bg-amber-700 transition-colors hidden">
+        <i class="fas fa-download"></i>
+    </button>
+
+    {# Scripts globales de Texixal (app.js, menu.js, contact.js) #}
+    {# Es importante que estos scripts se carguen al final del body para no bloquear el renderizado de la página #}
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/menu.js"></script>
+    <script src="/static/js/contact.js"></script>
+
+    {# Bloque para scripts adicionales específicos de cada página #}
+    {% block scripts %}{% endblock scripts %}
+</body>
+</html>
+

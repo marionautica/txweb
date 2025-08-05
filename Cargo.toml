@@ -1,0 +1,12 @@
+[package]
+name = "proyecto1"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] } # Para serializar/deserializar datos (necesita "derive")
+serde_yaml = "0.9"                               # Para trabajar con archivos YAML
+tera = "1.19"                                    # Nuestro motor de plantillas HTML
+pulldown-cmark = "0.10"                          # Para convertir Markdown a HTML
+anyhow = "1.0"                                   # Para un manejo de errores más sencillo y robusto
+walkdir = "2"# Copiar los archivos estáticos de forma eficiente (incluyendo subcarpetas y archivos dentro de ellas), utilizaremos una librería llamada walkdir.

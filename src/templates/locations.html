@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{# Título específico para esta página #}
+{% block title %}Ubicaciones - {{ site_config.site_name }}{% endblock title %}
+
+{# Este bloque 'head' en locations.html se insertará en el 'head' de base.html #}
+{% block head %}
+    {# Metadatos específicos de esta página #}
+    <meta name="description" content="Encuentra todas las ubicaciones de Texixal. Visítanos y disfruta de nuestra auténtica cocina.">
+    <meta name="keywords" content="ubicaciones Texixal, restaurantes Texixal, dónde estamos, dirección, teléfono, horario">
+{% endblock head %}
+
+{# Todo el contenido visible de la página va DENTRO de este bloque 'content' #}
+{% block content %}
+    <!-- Sección de Ubicaciones -->
+    <section id="locations-page" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-4">Nuestras Ubicaciones</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Visítanos en nuestra ubicación principal para disfrutar de una experiencia culinaria inolvidable.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {# Dado que site_config.yaml solo tiene una dirección principal, mostraremos una única ubicación. #}
+                {# Si tuvieras una lista de ubicaciones en site_config.yaml (ej. locations: [{name: "...", address: "..."}]), #}
+                {# podrías usar un bucle 'for' aquí para generar múltiples tarjetas de ubicación dinámicamente. #}
+                
+                <!-- Ubicación Principal -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-br from-amber-400 to-orange-500 h-48 flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Ubicación Principal</h3>
+                        <p class="text-gray-600 mb-4">{{ site_config.address }}</p>
+                        <div class="space-y-2 text-sm text-gray-600">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone mr-2 text-amber-600"></i>
+                                <span>{{ site_config.phone_number }}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock mr-2 text-amber-600"></i>
+                                <div>
+                                    {# Horarios de apertura #}
+                                    {% for hour in site_config.opening_hours %}
+                                        <span>{{ hour }}</span><br>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {# Ejemplo de cómo podrías añadir más ubicaciones si las tuvieras en site_config.yaml #}
+                {# Por ejemplo, si tuvieras: #}
+                {# locations: #}
+                {#   - name: "Ubicación Centro" #}
+                {#     address: "Calle Principal 123" #}
+                {#     phone: "+503 1111-2222" #}
+                {#     hours: ["Lun-Vie: 9AM-6PM"] #}
+                {#   - name: "Ubicación Norte" #}
+                {#     address: "Avenida Norte 456" #}
+                {#     phone: "+503 3333-4444" #}
+                {#     hours: ["Lun-Dom: 10AM-8PM"] #}
+                {# Entonces podrías hacer un bucle como este: #}
+                {# {% for location in site_config.locations %} #}
+                {# <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow"> #}
+                {#     <div class="bg-gradient-to-br from-amber-400 to-orange-500 h-48 flex items-center justify-center"> #}
+                {#         <i class="fas fa-map-marker-alt text-6xl text-white"></i> #}
+                {#     </div> #}
+                {#     <div class="p-6"> #}
+                {#         <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ location.name }}</h3> #}
+                {#         <p class="text-gray-600 mb-4">{{ location.address }}</p> #}
+                {#         <div class="space-y-2 text-sm text-gray-600"> #}
+                {#             <div class="flex items-center"> #}
+                {#                 <i class="fas fa-phone mr-2 text-amber-600"></i> #}
+                {#                 <span>{{ location.phone }}</span> #}
+                {#             </div> #}
+                {#             <div class="flex items-center"> #}
+                {#                 <i class="fas fa-clock mr-2 text-amber-600"></i> #}
+                {#                 <div> #}
+                {#                     {% for hour in location.hours %} #}
+                {#                         <span>{{ hour }}</span><br> #}
+                {#                     {% endfor %} #}
+                {#                 </div> #}
+                {#             </div> #}
+                {#         </div> #}
+                {#     </div> #}
+                {# </div> #}
+                {# {% endfor %} #}
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+

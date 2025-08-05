@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{# Título específico para esta página #}
+{% block title %}Nosotros - {{ site_config.site_name }}{% endblock title %}
+
+{# Este bloque 'head' en about.html se insertará en el 'head' de base.html #}
+{% block head %}
+    {# Metadatos específicos de esta página #}
+    <meta name="description" content="Conoce la historia de Texixal, un restaurante dedicado a ofrecer auténticos sabores y experiencias culinarias inolvidables.">
+    <meta name="keywords" content="historia Texixal, sobre nosotros, restaurante Texixal, cocina auténtica, experiencia culinaria">
+{% endblock head %}
+
+{# Todo el contenido visible de la página va DENTRO de este bloque 'content' #}
+{% block content %}
+    <!-- Sección de Nuestra Historia -->
+    <section id="about-page" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-playfair font-bold text-gray-900 mb-6">Nuestra Historia</h2>
+                    {# Si la página "about" existe, muestra su contenido HTML #}
+                    {% if about_page %}
+                        {{ about_page.content_html | safe }} {# 'safe' es importante para que el HTML se muestre bien #}
+                        {# Puedes añadir un botón o enlace para volver a la página de inicio si lo deseas #}
+                        <p class="mt-8 text-center lg:text-left">
+                            <a href="/" class="btn-primary px-8 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors inline-flex items-center">
+                                <i class="fas fa-home mr-2"></i>
+                                Volver al Inicio
+                            </a>
+                        </p>
+                    {% else %}
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            ¡Bienvenidos a <strong>{{ site_config.site_name }}</strong>, donde cada platillo cuenta una historia!
+                        </p>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            Fundado por amantes de la cocina tradicional, nuestro restaurante nació con la misión de compartir la riqueza de los sabores auténticos. Nos enorgullecemos de utilizar ingredientes frescos y locales, siguiendo recetas ancestrales que han pasado de generación en generación.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            Creemos que la comida es una forma de conectar, celebrar y compartir momentos inolvidables. Por eso, en {{ site_config.site_name }}, no solo servimos platillos, sino experiencias que te transportarán directamente al corazón de nuestra tierra.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            ¡Gracias por ser parte de nuestra historia!
+                        </p>
+                    {% endif %}
+
+                    {# Sección de Estadísticas (pueden ser dinámicas o estáticas si no cambian) #}
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">15+</div>
+                            <div class="text-gray-600">Años de Experiencia</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">50+</div>
+                            <div class="text-gray-600">Platillos en el Menú</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">1000+</div>
+                            <div class="text-gray-600">Clientes Satisfechos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-amber-600 mb-2">4.8★</div>
+                            <div class="text-gray-600">Calificación Promedio</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    {# Imagen o icono representativo de la sección About #}
+                    <div class="aspect-square bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-utensils text-8xl text-white"></i> {# Puedes cambiar este icono por uno más representativo como un chef-hat #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+

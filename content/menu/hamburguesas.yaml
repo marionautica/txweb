@@ -1,0 +1,21 @@
+# content/menu/hamburguesas.yaml
+category_name: "Hamburguesas Gourmet"
+items:
+  - name: "Clásica Americana"
+    description: "Carne de res, queso cheddar, lechuga, tomate, cebolla, pepinillos y salsa especial."
+    price: 9.50
+    image: "/static/images/burger_clasica.jpg"
+    allergens:
+      - "Gluten"
+      - "Lácteos"
+  - name: "Crispy Chicken Burger"
+    description: "Pechuga de pollo crujiente, mayonesa de ajo y lechuga fresca."
+    price: 8.75
+    allergens:
+      - "Gluten"
+      - "Huevo"
+  - name: "Veggie Burger"
+    description: "Hamburguesa vegetariana de garbanzos y espinacas, con aguacate y salsa de yogur."
+    price: 8.00
+    allergens:
+      - "Gluten"

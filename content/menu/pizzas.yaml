@@ -1,0 +1,22 @@
+# content/menu/pizzas.yaml
+category_name: "Pizzas Artesanales"
+items:
+  - name: "Pizza Margherita"
+    description: "Clásica pizza con salsa de tomate, mozzarella fresca y albahaca."
+    price: 12.00
+    image: "/static/images/pizza_margherita.jpg"
+    allergens:
+      - "Gluten"
+      - "Lácteos"
+  - name: "Pizza Pepperoni"
+    description: "La favorita de todos: pepperoni, salsa de tomate y abundante mozzarella."
+    price: 13.50
+    allergens:
+      - "Gluten"
+      - "Lácteos"
+  - name: "Pizza Vegetariana"
+    description: "Variedad de vegetales frescos, champiñones, pimientos y cebolla."
+    price: 12.50
+    allergens:
+      - "Gluten"
+      - "Lácteos"
